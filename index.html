@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>MAK ATTACK</title><style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;text-align:center}
+header{background:#000;padding:12px;border-bottom:4px solid #ffc400}h1{margin:0;color:#ffc400;letter-spacing:2px}
+#court{position:relative;width:96vw;max-width:520px;height:68vh;margin:12px auto;border:4px solid #fff;border-radius:18px;overflow:hidden;
+background:repeating-linear-gradient(90deg,#e8b06a 0 38px,#dfa75c 38px 40px)}
+.line{position:absolute;border:3px solid #fff}.paint{left:50%;top:0;width:34%;height:34%;transform:translateX(-50%);background:#ffffff22}
+.circle{left:50%;top:34%;width:110px;height:110px;border-radius:50%;transform:translate(-50%,-50%)}
+.arc{left:50%;top:-38%;width:82%;height:78%;border-radius:50%;transform:translateX(-50%)}
+#hoop{position:absolute;left:50%;top:28px;transform:translateX(-50%);font-size:42px;z-index:3}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.p,.d,#coach{position:absolute;z-index:5;width:58px;height:58px;margin:-29px;cursor:grab;touch-action:none;user-select:none}
+.p{background:#ffc400;color:#111;font-weight:900;font-size:24px;display:grid;place-items:center;
+clip-path:polygon(25% 0,75% 0,100% 22%,82% 35%,82% 100%,18% 100%,18% 35%,0 22%);border:2px solid #111}
+.d{background:#222;color:#ff3333;border:3px solid #fff;border-radius:50%;font-weight:900;font-size:28px;display:grid;place-items:center}
+#coach{background:#b6ff00;color:#111;border-radius:50%;font-weight:900;font-size:24px;display:grid;place-items:center}
+.halo{filter:drop-shadow(0 0 10px orange) drop-shadow(0 0 18px orange)}
+#ball{position:absolute;z-index:6;width:34px;height:34px;margin:-17px;border-radius:50%;transition:all .8s;
+background:radial-gradient(circle at 35% 35%,#ffb25e,#e86a00 65%);border:2px solid #5a2b00}
+#ball:before,#ball:after{content:"";position:absolute;inset:4px;border:2px solid #5a2b00;border-radius:50%}
+#ball:after{inset:0 13px;border-radius:0;border-top:0;border-bottom:0}
+button{background:#ffc400;border:0;padding:13px 24px;margin:5px;border-radius:12px;font-weight:900;font-size:17px}
+#msg{font-weight:bold;color:#ffc400;min-height:24px}
+</style></head><body>
+<header><h1>🏀 MAK ATTACK</h1><div>Coach Board</div></header>
+<div id="court">
+<div class="line paint"></div><div class="line circle"></div><div class="line arc"></div><div id="hoop">🏀</div>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#0077ff"/></marker>
+<marker id="b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="red"/></marker></defs>
+<line id="pass" x1="25" y1="68" x2="68" y2="48" stroke="#0077ff" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#a)"/>
+<path id="shot" d="M72 45 Q62 18 50 10" fill="none" stroke="red" stroke-width="1.2" marker-end="url(#b)" style="display:none"/>
+</svg>
+<div class="p" data-x="22" data-y="70">1</div><div class="p halo" data-x="72" data-y="46">2</div>
+<div class="p" data-x="82" data-y="78">5</div><div class="d" data-x="58" data-y="58">X</div>
+<div class="d" data-x="38" data-y="42">X</div><div id="coach" data-x="12" data-y="92">C</div><div id="ball"></div>
+</div><div id="msg">1 هيباصي لـ 2</div>
+<button onclick="next()">▶ Next</button><button onclick="reset()">↺ Reset</button>
+<script>
+const court=document.getElementById('court'),ball=document.getElementById('ball');let step=0;
+function place(e){e.style.left=e.dataset.x+'%';e.style.top=e.dataset.y+'%'}
+document.querySelectorAll('.p,.d,#coach').forEach(e=>{place(e);
+e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);
+e.onpointermove=m=>{let r=court.getBoundingClientRect();
+e.dataset.x=Math.max(5,Math.min(95,(m.clientX-r.left)/r.width*100));
+e.dataset.y=Math.max(5,Math.min(95,(m.clientY-r.top)/r.height*100));place(e)};
+e.onpointerup=()=>e.onpointermove=null}});
+function ballAt(x,y,s=1){ball.style.left=x+'%';ball.style.top=y+'%';ball.style.transform='scale('+s+')'}
+function reset(){step=0;ballAt(26,66);document.getElementById('shot').style.display='none';
+document.getElementById('pass').style.display='block';msg.textContent='1 هيباصي لـ 2'}
+function next(){step++;
+if(step==1){ballAt(68,43);msg.textContent='الكورة وصلت لـ 2، هيشوط!'}
+else if(step==2){document.getElementById('pass').style.display='none';
+document.getElementById('shot').style.display='block';ballAt(50,9,1.5);msg.textContent='شوووت 🏀'}
+else reset()}
+reset();
+</script></body></html>
