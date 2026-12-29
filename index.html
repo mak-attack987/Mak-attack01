@@ -1,58 +1,73 @@
-<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>MAK ATTACK</title><style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;text-align:center}
-header{background:#000;padding:12px;border-bottom:4px solid #ffc400}h1{margin:0;color:#ffc400;letter-spacing:2px}
-#court{position:relative;width:96vw;max-width:520px;height:68vh;margin:12px auto;border:4px solid #fff;border-radius:18px;overflow:hidden;
-background:repeating-linear-gradient(90deg,#e8b06a 0 38px,#dfa75c 38px 40px)}
-.line{position:absolute;border:3px solid #fff}.paint{left:50%;top:0;width:34%;height:34%;transform:translateX(-50%);background:#ffffff22}
-.circle{left:50%;top:34%;width:110px;height:110px;border-radius:50%;transform:translate(-50%,-50%)}
-.arc{left:50%;top:-38%;width:82%;height:78%;border-radius:50%;transform:translateX(-50%)}
-#hoop{position:absolute;left:50%;top:28px;transform:translateX(-50%);font-size:42px;z-index:3}
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>MAK ATTACK</title><style>
+*{box-sizing:border-box;font-family:Arial;user-select:none;-webkit-user-select:none;touch-action:none}
+body{margin:0;background:#111;color:#fff;text-align:center}
+header{background:#000;padding:10px;font-size:24px;font-weight:bold}header b{color:#ffc400}
+#bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
+button{padding:10px 12px;border:0;border-radius:20px;background:#333;color:#fff;font-weight:bold;font-size:15px}
+button.on{background:#ffc400;color:#000}.green{background:#159947}
+#msg{color:#ffc400;min-height:22px;font-weight:bold}
+#court{position:relative;width:97vw;max-width:520px;height:68vh;margin:auto;overflow:hidden;border:4px solid #fff;border-radius:8px;background:repeating-linear-gradient(90deg,#d99a4e 0 38px,#cf8f42 38px 76px)}
+.line{position:absolute;border:3px solid #fff;pointer-events:none}
+.circle{left:50%;top:36%;width:120px;height:120px;border-radius:50%;transform:translate(-50%,-50%)}
+.arc{left:50%;top:-42%;width:85%;height:75%;border-radius:50%;transform:translateX(-50%)}
+.key{left:50%;top:0;width:34%;height:34%;transform:translateX(-50%);background:#b33a2b88}
+#hoop{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-size:34px;z-index:3;pointer-events:none}
 svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.p,.d,#coach{position:absolute;z-index:5;width:58px;height:58px;margin:-29px;cursor:grab;touch-action:none;user-select:none}
-.p{background:#ffc400;color:#111;font-weight:900;font-size:24px;display:grid;place-items:center;
-clip-path:polygon(25% 0,75% 0,100% 22%,82% 35%,82% 100%,18% 100%,18% 35%,0 22%);border:2px solid #111}
-.d{background:#222;color:#ff3333;border:3px solid #fff;border-radius:50%;font-weight:900;font-size:28px;display:grid;place-items:center}
-#coach{background:#b6ff00;color:#111;border-radius:50%;font-weight:900;font-size:24px;display:grid;place-items:center}
-.halo{filter:drop-shadow(0 0 10px orange) drop-shadow(0 0 18px orange)}
-#ball{position:absolute;z-index:6;width:34px;height:34px;margin:-17px;border-radius:50%;transition:all .8s;
-background:radial-gradient(circle at 35% 35%,#ffb25e,#e86a00 65%);border:2px solid #5a2b00}
-#ball:before,#ball:after{content:"";position:absolute;inset:4px;border:2px solid #5a2b00;border-radius:50%}
-#ball:after{inset:0 13px;border-radius:0;border-top:0;border-bottom:0}
-button{background:#ffc400;border:0;padding:13px 24px;margin:5px;border-radius:12px;font-weight:900;font-size:17px}
-#msg{font-weight:bold;color:#ffc400;min-height:24px}
+.el{position:absolute;z-index:5;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-weight:bold}
+.p{width:44px;height:44px;background:#ffc400;color:#111;font-size:20px;clip-path:polygon(25% 0,75% 0,100% 22%,82% 100%,18% 100%,0 22%)}
+.d{width:40px;height:40px;background:#222;color:#ff4444;border:3px solid #ff4444;border-radius:50%;font-size:22px}
+.cone{font-size:34px}.sel{filter:drop-shadow(0 0 10px #fff)}
+#ball{position:absolute;z-index:9;font-size:30px;transform:translate(-50%,-50%)}
 </style></head><body>
-<header><h1>🏀 MAK ATTACK</h1><div>Coach Board</div></header>
-<div id="court">
-<div class="line paint"></div><div class="line circle"></div><div class="line arc"></div><div id="hoop">🏀</div>
-<svg viewBox="0 0 100 100" preserveAspectRatio="none">
-<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#0077ff"/></marker>
-<marker id="b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="red"/></marker></defs>
-<line id="pass" x1="25" y1="68" x2="68" y2="48" stroke="#0077ff" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#a)"/>
-<path id="shot" d="M72 45 Q62 18 50 10" fill="none" stroke="red" stroke-width="1.2" marker-end="url(#b)" style="display:none"/>
-</svg>
-<div class="p" data-x="22" data-y="70">1</div><div class="p halo" data-x="72" data-y="46">2</div>
-<div class="p" data-x="82" data-y="78">5</div><div class="d" data-x="58" data-y="58">X</div>
-<div class="d" data-x="38" data-y="42">X</div><div id="coach" data-x="12" data-y="92">C</div><div id="ball"></div>
-</div><div id="msg">1 هيباصي لـ 2</div>
-<button onclick="next()">▶ Next</button><button onclick="reset()">↺ Reset</button>
+<header>🏀 MAK <b>ATTACK</b></header>
+<div id="bar">
+<button onclick="addP()">+ لاعب</button><button onclick="addD()">+ مدافع</button><button onclick="addC()">+ كونز 🟠</button>
+<button id="bPass" onclick="mode('pass')">باص ➜</button><button id="bShoot" onclick="mode('shoot')">شوطة 🎯</button><button id="bDrib" onclick="mode('drib')">دريبل 〰</button>
+<button id="bDel" onclick="mode('del')">مسح 🗑</button>
+<button onclick="saveStep()">حفظ خطوة 💾</button><button class="green" onclick="play()">تشغيل الدريل ▶</button>
+<button onclick="clearArrows()">مسح الأسهم</button><button onclick="location.reload()">إعادة</button>
+</div><div id="msg">شد اللعيبة والكورة بصوبعك</div>
+<div id="court"><div class="line key"></div><div class="line arc"></div><div class="line circle"></div><div id="hoop">🧺</div>
+<svg id="svg"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#fff" stroke-width="1.5"/></marker></defs></svg>
+<div id="ball">🏀</div></div>
 <script>
-const court=document.getElementById('court'),ball=document.getElementById('ball');let step=0;
-function place(e){e.style.left=e.dataset.x+'%';e.style.top=e.dataset.y+'%'}
-document.querySelectorAll('.p,.d,#coach').forEach(e=>{place(e);
-e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);
-e.onpointermove=m=>{let r=court.getBoundingClientRect();
-e.dataset.x=Math.max(5,Math.min(95,(m.clientX-r.left)/r.width*100));
-e.dataset.y=Math.max(5,Math.min(95,(m.clientY-r.top)/r.height*100));place(e)};
-e.onpointerup=()=>e.onpointermove=null}});
-function ballAt(x,y,s=1){ball.style.left=x+'%';ball.style.top=y+'%';ball.style.transform='scale('+s+')'}
-function reset(){step=0;ballAt(26,66);document.getElementById('shot').style.display='none';
-document.getElementById('pass').style.display='block';msg.textContent='1 هيباصي لـ 2'}
-function next(){step++;
-if(step==1){ballAt(68,43);msg.textContent='الكورة وصلت لـ 2، هيشوط!'}
-else if(step==2){document.getElementById('pass').style.display='none';
-document.getElementById('shot').style.display='block';ballAt(50,9,1.5);msg.textContent='شوووت 🏀'}
-else reset()}
-reset();
+let court=document.getElementById('court'),ball=document.getElementById('ball'),svg=document.getElementById('svg'),msg=document.getElementById('msg');
+let n=0,curMode='',src=null,owner=null,steps=[],drag=null;
+function pos(e){let r=court.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}}
+function place(el,x,y){el.style.left=x+'%';el.style.top=y+'%';if(owner===el)ballAt(x+4,y+3)}
+function ballAt(x,y){ball.style.left=x+'%';ball.style.top=y+'%'}
+function make(cls,txt,x,y){let el=document.createElement('div');el.className='el '+cls;el.textContent=txt;court.appendChild(el);place(el,x,y);el.onpointerdown=e=>tapEl(e,el);return el}
+function addP(){n++;make('p',n,20+Math.random()*60,55+Math.random()*30)}
+function addD(){make('d','X',20+Math.random()*60,35+Math.random()*30)}
+function addC(){make('cone','🟠',20+Math.random()*60,45+Math.random()*35)}
+let p1=make('p',++n,50,78),p2=make('p',++n,82,55),p3=make('p',++n,18,55);owner=p1;place(p1,50,78);
+function mode(m){curMode=curMode===m?'':m;src=null;document.querySelectorAll('#bar button').forEach(b=>b.classList.remove('on'));
+if(curMode)document.getElementById({pass:'bPass',shoot:'bShoot',drib:'bDrib',del:'bDel'}[m]).classList.add('on');
+msg.textContent={pass:'دوس على اللي هيباصي، بعدين على زميله',shoot:'دوس على اللي هيشوط',drib:'دوس على اللاعب، بعدين على المكان اللي هيروحله',del:'دوس على اللي عايز تمسحه','':'شد اللعيبة والكورة بصوبعك'}[curMode]}
+function xy(el){return{x:parseFloat(el.style.left),y:parseFloat(el.style.top)}}
+function arrow(a,b,dash){let r=court.getBoundingClientRect(),l=document.createElementNS('http://www.w3.org/2000/svg','line');
+l.setAttribute('x1',a.x/100*r.width);l.setAttribute('y1',a.y/100*r.height);l.setAttribute('x2',b.x/100*r.width);l.setAttribute('y2',b.y/100*r.height);
+l.setAttribute('stroke','#fff');l.setAttribute('stroke-width','4');l.setAttribute('marker-end','url(#ah)');if(dash)l.setAttribute('stroke-dasharray','8 7');svg.appendChild(l)}
+function animBall(to,done){let from={x:parseFloat(ball.style.left),y:parseFloat(ball.style.top)},t=0;
+let iv=setInterval(()=>{t+=.06;ballAt(from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t);if(t>=1){clearInterval(iv);done&&done()}},30)}
+function tapEl(e,el){e.preventDefault();e.stopPropagation();
+if(curMode==='del'){if(owner===el)owner=null;el.remove();return}
+if(curMode==='shoot'){owner=el;place(el,xy(el).x,xy(el).y);arrow(xy(el),{x:50,y:8});animBall({x:50,y:8});msg.textContent='شوووطة 🎯';return}
+if(curMode==='pass'||curMode==='drib'){if(!src){src=el;el.classList.add('sel');msg.textContent=curMode==='pass'?'دلوقتي دوس على الزميل':'دلوقتي دوس على المكان في الملعب';return}
+if(curMode==='pass'&&el!==src){arrow(xy(src),xy(el));owner=el;animBall({x:xy(el).x+4,y:xy(el).y+3});msg.textContent='باص تمام ✅';src.classList.remove('sel');src=null;return}}
+drag=el;owner=el.classList.contains('p')?el:owner}
+ball.onpointerdown=e=>{e.preventDefault();e.stopPropagation();drag=ball;owner=null};
+court.onpointerdown=e=>{if(curMode==='drib'&&src){let t=pos(e);arrow(xy(src),t,1);let el=src;owner=el;
+let f=xy(el),k=0,iv=setInterval(()=>{k+=.05;place(el,f.x+(t.x-f.x)*k,f.y+(t.y-f.y)*k);if(k>=1)clearInterval(iv)},30);
+el.classList.remove('sel');src=null;msg.textContent='دريبل 〰✅'}};
+addEventListener('pointermove',e=>{if(!drag)return;let t=pos(e);t.x=Math.max(3,Math.min(97,t.x));t.y=Math.max(3,Math.min(97,t.y));
+if(drag===ball)ballAt(t.x,t.y);else place(drag,t.x,t.y)});
+addEventListener('pointerup',()=>drag=null);
+function clearArrows(){svg.querySelectorAll('line').forEach(l=>l.remove())}
+function saveStep(){let s=[...court.querySelectorAll('.el')].map(el=>({el,x:xy(el).x,y:xy(el).y}));
+s.push({el:ball,x:parseFloat(ball.style.left),y:parseFloat(ball.style.top)});steps.push(s);msg.textContent='اتحفظت خطوة '+steps.length+' 💾 حرّك وحفظ اللي بعدها'}
+function play(){if(!steps.length){msg.textContent='احفظ خطوة الأول 💾';return}let i=0;msg.textContent='الدريل شغال ▶';
+function next(){if(i>=steps.length){msg.textContent='خلص الدريل ✅';return}
+steps[i].forEach(s=>{if(s.el===ball)ballAt(s.x,s.y);else{let o=owner;owner=null;place(s.el,s.x,s.y);owner=o}});
+i++;setTimeout(next,1100)}next()}
 </script></body></html>
