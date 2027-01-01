@@ -1,135 +1,55 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>MAK ATTACK</title><style>
-*{box-sizing:border-box;font-family:Arial;user-select:none;-webkit-user-select:none;touch-action:none}
-body{margin:0;background:#000;color:#fff;text-align:center;overflow:hidden}
-header{padding:4px;font-size:19px;font-weight:bold}header b{color:#ffc400}
-#msg{color:#ffc400;min-height:20px;font-weight:bold;font-size:14px}
-#court{position:relative;width:min(98vw,calc((100dvh - 210px)*15/14));aspect-ratio:15/14;margin:auto;overflow:hidden;border:3px solid #fff;border-radius:8px;background:#151515}
-#courtSvg{position:absolute;inset:0;width:100%;height:100%}
-.hoop{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:3;pointer-events:none}
-.board{width:56px;height:32px;background:#ffffffdd;border:3px solid #222;margin:auto;position:relative}
-.board:after{content:'';position:absolute;left:50%;top:7px;width:21px;height:15px;border:3px solid #e33;transform:translateX(-50%)}
-.rim{width:32px;height:9px;border:4px solid #ff6a00;border-radius:50%;margin:-3px auto 0}
-.net{width:24px;height:22px;margin:auto;background:repeating-linear-gradient(60deg,transparent 0 5px,#fff 5px 6px),repeating-linear-gradient(-60deg,transparent 0 5px,#fff 5px 6px);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
-#svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#svg line{pointer-events:stroke}
-.el{position:absolute;z-index:5;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-weight:bold}
-.p{width:44px;height:44px;background:#ffc400;color:#111;font-size:19px;clip-path:polygon(25% 0,75% 0,100% 22%,82% 100%,18% 100%,0 22%)}
-.d{width:40px;height:40px;background:#8b2fc9;color:#fff;border:3px solid #d9a7ff;border-radius:50%;font-size:21px}
-.cone{font-size:32px}.sel{filter:drop-shadow(0 0 12px #fff)}
-#ball{position:absolute;z-index:9;font-size:28px;transform:translate(-50%,-50%)}
-#bar{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px 4px}
-button,select{padding:8px 9px;border:0;border-radius:16px;background:#2b2b2b;color:#fff;font-weight:bold;font-size:13px}
-button.on{background:#ffc400;color:#000}.green{background:#159947}.blue{background:#2456a6}.red{background:#8f1d1d}
-</style></head><body>
-<header>🏀 MAK <b>ATTACK</b></header><div id="msg">شد اللعيبة، والكورة مع صاحبها بس</div>
-<div id="court">
-<svg id="courtSvg" viewBox="0 0 1500 1400" preserveAspectRatio="none">
-<rect x="505" y="0" width="490" height="580" fill="#ffc40033" stroke="#fff" stroke-width="6"/>
-<circle cx="750" cy="580" r="180" fill="none" stroke="#fff" stroke-width="6"/>
-<path d="M90,0 L90,299 A675,675 0 0 0 1410,299 L1410,0" fill="none" stroke="#fff" stroke-width="6"/>
-<path d="M625,158 A125,125 0 0 0 875,158" fill="none" stroke="#fff" stroke-width="6"/>
-<circle cx="750" cy="1400" r="180" fill="none" stroke="#fff" stroke-width="6"/>
-</svg>
-<div class="hoop"><div class="board"></div><div class="rim"></div><div class="net"></div></div>
-<svg id="svg"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#fff" stroke-width="1.5"/></marker></defs></svg>
-<div id="ball">🏀</div></div>
-<div id="bar">
-<button onclick="addP()">+لاعب</button><button onclick="addD()">+مدافع</button><button onclick="addC()">+كونز</button>
-<button id="bPass" onclick="mode('pass')">باص➜</button><button id="bShoot" onclick="mode('shoot')">شوط🎯</button>
-<button id="bDrib" onclick="mode('drib')">تحرك〰</button><button id="bScreen" onclick="mode('screen')">سكرين🧱</button>
-<button id="bHand" onclick="mode('hand')">هاند أوف🤝</button><button id="bDel" onclick="mode('del')">مسح🗑</button>
-<button onclick="undo()">↩ تراجع</button><button onclick="backStart()">⏮ من الأول</button>
-<button onclick="saveStep()">خطوة💾</button><button onclick="delStep()">مسح آخر خطوة</button>
-<button class="green" onclick="play()">تشغيل▶</button>
-<button class="blue" onclick="saveDrill()">حفظ الخطة</button><select id="drills" onchange="loadDrill()"><option value="">خططي المحفوظة</option></select>
-<button class="red" onclick="newPlan()">🆕 خطة جديدة</button>
-</div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MAK ATTACK PRO</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f6f6f6;font-family:Arial,sans-serif}header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:#191b20;border-bottom:2px solid #ffc400}h1{font-size:21px;margin:0;direction:ltr}b, .gold{color:#ffc400}small{color:#aaa}main{max-width:1000px;margin:auto;padding:8px}button,select,input,textarea{font:inherit;color:inherit}button,select{background:#292d35;border:1px solid #424650;border-radius:9px;padding:9px 12px;cursor:pointer}button.active,.primary{background:#ffc400;color:#111;border-color:#ffc400;font-weight:bold}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid white}input,textarea{background:#20232a;border:1px solid #484c56;border-radius:8px;padding:8px;width:100%}.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.panel{background:#191b20;border:1px solid #343740;border-radius:12px;padding:10px;margin:8px 0}.label{font-size:12px;color:#b9bdc7;margin-bottom:6px}#court{position:relative;width:100%;max-width:760px;margin:auto;aspect-ratio:15/14;background:#b87d43;border:2px solid #e7d6b8;border-radius:9px;overflow:hidden;touch-action:none;direction:ltr}#court.full{aspect-ratio:15/28;max-width:420px}#court svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#court .token{position:absolute;transform:translate(-50%,-50%);width:clamp(29px,7vw,43px);height:clamp(29px,7vw,43px);border:2px solid #fff;display:grid;place-items:center;border-radius:50%;background:#ffc400;color:#171717;font-weight:bold;font-size:17px;z-index:3;touch-action:none;cursor:grab;box-shadow:0 2px 5px #0008;user-select:none}#court .def{background:#7235ac;color:white}#court .cone{background:#ed6b18;color:white;border-radius:4px;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:9px}#court .selected{outline:3px solid #fff;box-shadow:0 0 12px #fff}#court .ball{position:absolute;z-index:5;transform:translate(-50%,-50%);font-size:24px;pointer-events:none;filter:drop-shadow(1px 2px 2px #000)}#status{min-height:25px;text-align:center;color:#ffcf39;font-size:14px;padding:4px}#steps{display:flex;gap:6px;overflow:auto;padding:5px 0}#steps button{white-space:nowrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.danger{color:#ffb4b4}dialog{background:#20232a;color:white;border:1px solid #666;border-radius:14px;max-width:90vw;width:380px}dialog::backdrop{background:#000a}label{display:block;font-size:14px;margin:8px 0}#note{min-height:55px}details summary{cursor:pointer;color:#ffc400}#progress{width:100%;accent-color:#ffc400}#clock{direction:ltr;font-size:12px;color:#bbb} .hint{font-size:12px;color:#b9bdc7;line-height:1.6}@media(min-width:850px){main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:12px;align-items:start}#court{max-width:none}.side{position:sticky;top:8px}}@media(max-width:450px){button,select{padding:8px;font-size:13px}}
+</style></head><body><header><h1>MAK <b>ATTACK PRO</b></h1><small>V2 · Playbook</small></header><main><section><div class="bar"><select id="courtType" aria-label="نوع الملعب"><option value="half">نص ملعب</option><option value="full">ملعب كامل</option></select><button id="new">خطة جديدة</button><button id="undo">↩ تراجع</button></div><div id="court"><svg id="floor" viewBox="0 0 1500 1400" preserveAspectRatio="none"></svg><svg id="paths" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="tokens"></div><div id="ball" class="ball">🏀</div></div><div id="status" role="status">رتّب اللاعبين واسحبهم، ثم احفظ وضع البداية.</div><div class="panel"><div class="label">تشغيل الخطة</div><div class="bar"><button id="start">⏮ البداية</button><button id="play" class="primary">▶ تشغيل</button><button id="pause">⏸</button><button id="prev">‹ خطوة</button><button id="next">خطوة ›</button><select id="speed" aria-label="سرعة التشغيل"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><input id="progress" type="range" min="0" max="100" value="0" aria-label="تقدم التشغيل"><div id="clock"></div></div></section><section class="side"><div class="panel"><div class="label">إضافة عناصر</div><div class="bar"><button id="addP">+ لاعب</button><button id="addD">+ مدافع</button><button id="addC">+ كونز</button><button id="edit">تعديل المحدد</button><button id="give">الكورة للمحدد</button><button id="remove" class="danger">حذف المحدد</button></div><div class="label">الحركة — اختار اللاعب الأول ثم الهدف</div><div class="bar" id="tools"></div><p class="hint" id="hint">اسحب اللاعب لتحريكه. اختار أداة ثم اضغط على اللاعب والهدف.</p></div><div class="panel"><div class="label">تسجيل الخطوات</div><div class="bar"><button id="capture" class="primary">💾 تسجيل خطوة</button><button id="drop">حذف آخر خطوة</button></div><textarea id="note" placeholder="شرح الخطوة الحالية (اختياري)"></textarea><div id="steps"></div><div id="stepInfo" class="hint"></div></div><div class="panel"><div class="label">مكتبة الخطط</div><input id="name" placeholder="اسم الخطة"><div class="bar"><button id="save" class="primary">حفظ الخطة</button><select id="library" aria-label="الخطط المحفوظة"><option value="">خططي المحفوظة</option></select><button id="load">فتح</button><button id="erase" class="danger">حذف المحفوظة</button></div><div class="bar"><button id="export">تصدير JSON</button><button id="import">استيراد</button><input id="file" type="file" accept=".json,application/json" hidden><button id="png">صورة PNG</button></div><p class="hint">الحفظ على نفس المتصفح. صدّر ملف JSON للاحتفاظ بنسخة أو نقلها لموبايل تاني.</p></div><details class="panel"><summary>طريقة الاستخدام</summary><p class="hint">١. رتّب اللعيبة وحدد صاحب الكورة. ٢. سجّل خطوة البداية. ٣. اختار الحركة واضغط اللاعب ثم الهدف. ٤. سجّل كل مرحلة. ٥. شغّل أو احفظ الخطة. الحركات بين الخطوات بتتعمل في نفس الوقت؛ استخدم خطوات إضافية للتحكم في التوقيت. اضغط على لاعب لاختياره، واسحبه لتغيير مكانه.</p></details></section></main>
+<dialog id="editor"><form id="editForm"><h3>تعديل اللاعب</h3><label>الرقم أو الاسم<input id="tokenName" maxlength="8" required></label><label>المركز<select id="position"><option value="">بدون مركز</option><option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option></select></label><label>اللون<input type="color" id="tokenColor" style="height:40px"></label><div class="bar"><button class="primary" type="submit">حفظ</button><button type="button" id="cancel">إلغاء</button></div></form></dialog>
 <script>
-let court=document.getElementById('court'),ball=document.getElementById('ball'),svg=document.getElementById('svg'),msg=document.getElementById('msg');
-let n=0,curMode='',src=null,owner=null,steps=[],drag=null,hist=[];
-function pos(e){let r=court.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}}
-function ballAt(x,y){ball.style.left=x+'%';ball.style.top=y+'%'}
-function place(el,x,y){el.style.left=x+'%';el.style.top=y+'%';if(owner===el)ballAt(x+4,y+3)}
-function xy(el){return{x:parseFloat(el.style.left),y:parseFloat(el.style.top)}}
-function els(){return[...court.querySelectorAll('.el')]}
-function state(){return{els:els().map(el=>({t:el.dataset.t,txt:el.textContent,x:xy(el).x,y:xy(el).y})),
-ball:{x:parseFloat(ball.style.left),y:parseFloat(ball.style.top)},owner:els().indexOf(owner),
-arrows:[...svg.querySelectorAll('line')].map(l=>({a:l.getAttribute('x1'),b:l.getAttribute('y1'),c:l.getAttribute('x2'),d:l.getAttribute('y2'),s:l.getAttribute('stroke'),w:l.getAttribute('stroke-width'),dash:l.getAttribute('stroke-dasharray'),m:l.getAttribute('marker-end')}))}}
-function pushHist(){hist.push(JSON.stringify(state()));if(hist.length>40)hist.shift()}
-function restore(s){court.querySelectorAll('.el').forEach(el=>el.remove());clearArrows();n=0;owner=null;
-s.els.forEach(d=>{make(d.t,d.txt,d.x,d.y);if(d.t==='p')n=Math.max(n,+d.txt||0)});
-s.arrows.forEach(a=>rawLine(+a.a,+a.b,+a.c,+a.d,a.s,a.w,a.dash,a.m));
-ballAt(s.ball.x,s.ball.y);owner=els()[s.owner]||null}
-function undo(){if(!hist.length){msg.textContent='مفيش حاجة تتراجع عنها';return}
-restore(JSON.parse(hist.pop()));msg.textContent='رجعنا خطوة لورا ↩'}
-function make(cls,txt,x,y){let el=document.createElement('div');el.className='el '+cls;el.textContent=txt;el.dataset.t=cls;court.appendChild(el);place(el,x,y);el.onpointerdown=e=>tapEl(e,el);return el}
-function addP(){pushHist();n++;make('p',n,25+Math.random()*50,55+Math.random()*30)}
-function addD(){pushHist();make('d','X',25+Math.random()*50,35+Math.random()*35)}
-function addC(){pushHist();make('cone','🟠',25+Math.random()*50,45+Math.random()*35)}
-function defaults(){court.querySelectorAll('.el').forEach(el=>el.remove());clearArrows();n=0;
-let a=make('p',++n,50,85);make('p',++n,88,62);make('p',++n,12,62);owner=a;place(a,50,85)}
-defaults();
-function mode(m){curMode=curMode===m?'':m;src=null;document.querySelectorAll('#bar button').forEach(b=>b.classList.remove('on'));
-if(curMode)document.getElementById({pass:'bPass',shoot:'bShoot',drib:'bDrib',screen:'bScreen',hand:'bHand',del:'bDel'}[m]).classList.add('on');
-msg.textContent={pass:'دوس على صاحب الكورة، بعدين زميله',shoot:'دوس على صاحب الكورة',drib:'دوس على اللاعب، بعدين المكان',screen:'دوس على اللي هيعمل سكرين، بعدين المكان اللي هيقف فيه',hand:'دوس على صاحب الكورة، بعدين اللي هيستلم منه وهو بيعدي',del:'دوس على لاعب أو سهم عشان تمسحه','':'شد اللعيبة، والكورة مع صاحبها بس'}[curMode]}
-function rawLine(x1,y1,x2,y2,color,w,dash,arrow){let l=document.createElementNS('http://www.w3.org/2000/svg','line');
-l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
-l.setAttribute('stroke',color);l.setAttribute('stroke-width',w);if(dash)l.setAttribute('stroke-dasharray','8 7');
-if(arrow)l.setAttribute('marker-end','url(#ah)');
-l.onclick=()=>{if(curMode==='del'){pushHist();l.remove();msg.textContent='السهم اتمسح 🗑'}};svg.appendChild(l)}
-function line(a,b,dash,color){let r=court.getBoundingClientRect();
-rawLine(a.x/100*r.width,a.y/100*r.height,b.x/100*r.width,b.y/100*r.height,color||'#fff',4,dash,1)}
-function screenMark(t){let r=court.getBoundingClientRect();
-rawLine(t.x/100*r.width-22,t.y/100*r.height,t.x/100*r.width+22,t.y/100*r.height,'#ffc400',6,0,0)}
-function glide(el,to,ms,done){let f=xy(el),t0=performance.now();(function fr(t){let k=Math.min(1,(t-t0)/ms);k=k*k*(3-2*k);
-place(el,f.x+(to.x-f.x)*k,f.y+(to.y-f.y)*k);if(k<1)requestAnimationFrame(fr);else done&&done()})(t0)}
-function glideBall(to,ms){let f={x:parseFloat(ball.style.left),y:parseFloat(ball.style.top)},t0=performance.now();
-(function fr(t){let k=Math.min(1,(t-t0)/ms);ballAt(f.x+(to.x-f.x)*k,f.y+(to.y-f.y)*k);if(k<1)requestAnimationFrame(fr)})(t0)}
-function tapEl(e,el){e.preventDefault();e.stopPropagation();
-if(curMode==='del'){pushHist();if(owner===el)owner=null;el.remove();msg.textContent='اتمسح 🗑 ولو غلطة دوس تراجع';return}
-if(curMode==='shoot'){if(owner!==el){msg.textContent='الكورة مش معاه';return}pushHist();
-line(xy(el),{x:50,y:11});owner=null;glideBall({x:50,y:11},650);msg.textContent='شوووطة 🎯';return}
-if(curMode==='pass'||curMode==='hand'){if(!src){if(owner!==el){msg.textContent='دوس على اللي معاه الكورة الأول';return}
-src=el;el.classList.add('sel');msg.textContent='دلوقتي دوس على الزميل';return}
-if(el!==src&&el.classList.contains('p')){pushHist();let a=src;src=null;a.classList.remove('sel');
-if(curMode==='pass'){line(xy(a),xy(el));owner=el;glideBall({x:xy(el).x+4,y:xy(el).y+3},550);msg.textContent='باص ✅'}
-else{let mid={x:(xy(a).x+xy(el).x)/2,y:(xy(a).y+xy(el).y)/2};line(xy(el),mid,1,'#7CFC00');line(xy(a),mid,1,'#7CFC00');
-glide(el,mid,700,()=>{owner=el;place(el,mid.x,mid.y);msg.textContent='هاند أوف 🤝 الكورة بقت مع '+el.textContent})}}return}
-if((curMode==='drib'||curMode==='screen')&&!src){src=el;el.classList.add('sel');msg.textContent='دلوقتي دوس على المكان في الملعب';return}
-pushHist();drag=el}
-ball.onpointerdown=e=>{e.preventDefault();e.stopPropagation();pushHist();drag=ball;owner=null};
-court.onpointerdown=e=>{if((curMode==='drib'||curMode==='screen')&&src){pushHist();let t=pos(e),el=src;
-line(xy(el),t,owner===el,curMode==='screen'?'#ffc400':'#fff');if(curMode==='screen')screenMark(t);
-glide(el,t,850);el.classList.remove('sel');src=null;msg.textContent=curMode==='screen'?'سكرين 🧱':'اتحرك ✅'}};
-addEventListener('pointermove',e=>{if(!drag)return;let t=pos(e);t.x=Math.max(3,Math.min(97,t.x));t.y=Math.max(3,Math.min(97,t.y));
-if(drag===ball)ballAt(t.x,t.y);else place(drag,t.x,t.y)});
-addEventListener('pointerup',()=>{if(drag===ball){let b={x:parseFloat(ball.style.left),y:parseFloat(ball.style.top)};
-els().forEach(el=>{let q=xy(el);if(el.classList.contains('p')&&Math.abs(q.x-b.x)<8&&Math.abs(q.y-b.y)<7){owner=el;place(el,q.x,q.y);msg.textContent='الكورة مع '+el.textContent}})}drag=null});
-function clearArrows(){svg.querySelectorAll('line').forEach(l=>l.remove())}
-function snapshot(){let s=state();return{els:s.els,ball:s.ball}}
-function saveStep(){steps.push(snapshot());msg.textContent='خطوة '+steps.length+' اتحفظت 💾 حرّك اللي بعدها'}
-function delStep(){if(!steps.length){msg.textContent='مفيش خطوات محفوظة';return}
-steps.pop();msg.textContent='مسحنا آخر خطوة، فاضل '+steps.length+' خطوة'}
-function applySmooth(s,ms,done){let e=els(),o=owner;owner=null;
-s.els.forEach((d,i)=>{if(e[i])glide(e[i],d,ms)});glideBall(s.ball,ms);
-setTimeout(()=>{owner=o;done&&done()},ms+60)}
-function backStart(){if(!steps.length){msg.textContent='احفظ خطوة البداية الأول';return}
-applySmooth(steps[0],700);msg.textContent='رجعنا لأول الخطة ⏮'}
-function newPlan(){if(!confirm('تبدأ خطة جديدة وتمسح اللي على الملعب؟'))return;
-steps=[];hist=[];defaults();msg.textContent='خطة جديدة 🆕 رتب لعيبتك واحفظ خطوة البداية'}
-function play(){if(steps.length<2){msg.textContent='احفظ خطوتين على الأقل: مكان البداية، وبعدين الحركة';return}
-msg.textContent='الخطة شغالة ▶';applySmooth(steps[0],10,()=>{let i=1;(function next(){
-if(i>=steps.length){msg.textContent='خلصت الخطة ✅ دوس من الأول عشان تعيدها';return}
-applySmooth(steps[i++],950,()=>setTimeout(next,250))})()})}
-function allDrills(){try{return JSON.parse(localStorage.makDrills||'{}')}catch(e){return{}}}
-function refreshList(){let s=document.getElementById('drills');s.innerHTML='<option value="">خططي المحفوظة</option>';
-Object.keys(allDrills()).forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k;s.appendChild(o)})}
-function saveDrill(){if(steps.length<2){msg.textContent='اعمل خطوتين الأول وبعدين احفظ الخطة';return}
-let name=prompt('اسم الخطة إيه؟');if(!name)return;let d=allDrills();d[name]=steps;localStorage.makDrills=JSON.stringify(d);
-refreshList();msg.textContent='اتحفظت خطة: '+name+' ✅'}
-function loadDrill(){let name=document.getElementById('drills').value;if(!name)return;pushHist();steps=allDrills()[name]||[];
-court.querySelectorAll('.el').forEach(el=>el.remove());clearArrows();n=0;owner=null;
-steps[0].els.forEach(d=>{make(d.t,d.txt,d.x,d.y);if(d.t==='p')n=Math.max(n,+d.txt||0)});
-ballAt(steps[0].ball.x,steps[0].ball.y);msg.textContent='فتحت خطة: '+name+' دوس تشغيل ▶'}
-refreshList();
-</script></body></html>
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const clone=o=>JSON.parse(JSON.stringify(o));
+let scene={players:[],owner:null,marks:[],court:'half'},steps=[],history=[],selected=null,tool='',source=null,serial=0,drag=null,playing=false,raf=0,runId=0,playhead=0,activeStep=0;
+const names={pass:'باص',move:'تحرك',dribble:'دريبل',screen:'سكرين',hand:'هاند أوف',shoot:'شوط',v:'V Cut',back:'Back Cut',front:'Front Cut',draw:'مسار حر'};
+const status=s=>$('status').textContent=s;
+function id(){return 'p'+(++serial)}
+function player(i){return scene.players.find(p=>p.id===i)}
+function initial(){serial=0;scene={court:'half',players:[],owner:null,marks:[]};for(let i=0;i<5;i++)scene.players.push({id:id(),type:'p',name:String(i+1),x:[50,83,17,75,25][i],y:[84,58,58,31,31][i],position:['PG','SG','SF','PF','C'][i],color:'#ffc400'});scene.owner=scene.players[0].id;selected=null;steps=[];history=[];source=null;tool='';playhead=0;activeStep=0;$('name').value='';$('note').value='';$('courtType').value='half';render();}
+function snapshot(){return clone(scene)}
+function remember(){history.push({scene:snapshot(),steps:clone(steps)});if(history.length>60)history.shift()}
+function stop(){playing=false;runId++;cancelAnimationFrame(raf);$('play').textContent='▶ تشغيل'}
+function floor(){let full=scene.court==='full',h=full?2800:1400;$('court').classList.toggle('full',full);$('floor').setAttribute('viewBox',`0 0 1500 ${h}`);let half=`<rect x="505" y="0" width="490" height="580" fill="#edb45c" fill-opacity=".65"/><g fill="none" stroke="#fff3df" stroke-width="7"><path d="M505 0 V580 H995 V0 M505 580 A245 245 0 0 0 995 580 M90 0 V299 A675 675 0 0 0 1410 299 V0 M625 158 A125 125 0 0 0 875 158"/><path d="M660 95 H840" stroke-width="14"/><ellipse cx="750" cy="155" rx="40" ry="32" stroke="#e44b1c" stroke-width="12"/></g>`;$('floor').innerHTML=`<rect width="1500" height="${h}" fill="#bd884f"/>`+Array.from({length:25},(_,i)=>`<path d="M${i*60} 0 V${h}" stroke="#81512e" opacity=".22" stroke-width="3"/>`).join('')+half+(full?`<g transform="translate(1500 2800) rotate(180)">${half}</g><circle cx="750" cy="1400" r="180" fill="none" stroke="#fff3df" stroke-width="7"/>`:'<path d="M0 1390 H1500" stroke="#fff3df" stroke-width="10"/><path d="M570 1400 A180 180 0 0 1 930 1400" fill="none" stroke="#fff3df" stroke-width="7"/>')+(full?'<path d="M0 1400 H1500" stroke="#fff3df" stroke-width="7"/>':'');}
+function drawMarks(){let html='';for(const m of scene.marks){let pts=m.points;if(!pts||pts.length<2)continue;let d=pts.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');let color=m.type==='pass'?'#fff':m.type==='hand'?'#aaff54':m.type==='screen'?'#ffe01b':m.type==='shoot'?'#ff5549':'#fff';let end=pts[pts.length-1],prev=pts[pts.length-2],a=Math.atan2((end.y-prev.y)*1.4,end.x-prev.x),dx=Math.cos(a)*1.5,dy=Math.sin(a)*1.5/1.4;let arrow=m.type==='screen'?`<path d="M${end.x-dy*1.4} ${end.y+dx/1.4} L${end.x+dy*1.4} ${end.y-dx/1.4}"/>`:`<path d="M${end.x-dx-dy} ${end.y-dy-dx/1.4} L${end.x} ${end.y} L${end.x-dx+dy} ${end.y-dy+dx/1.4}"/>`;html+=`<g fill="none" stroke="${color}" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" ${m.type==='pass'?'stroke-dasharray="1.5 1.2"':''}/>${arrow}</g>`;}$('paths').innerHTML=html;}
+function render(){floor();drawMarks();$('tokens').innerHTML='';for(const p of scene.players){let e=document.createElement('div');e.className='token '+(p.type==='d'?'def':p.type==='c'?'cone':'')+(selected===p.id||source===p.id?' selected':'');e.dataset.id=p.id;e.textContent=p.name;e.title=p.position||p.name;if(p.color)e.style.background=p.color;e.style.left=p.x+'%';e.style.top=p.y+'%';$('tokens').appendChild(e);}ballRender();document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));stepList();}
+function ballRender(){let p=player(scene.owner),b=$('ball');if(p){b.style.display='block';b.style.left=Math.min(98,p.x+2.8)+'%';b.style.top=Math.min(98,p.y+2.2)+'%';}else b.style.display='none';}
+function stepList(){let box=$('steps');box.innerHTML='';steps.forEach((s,i)=>{let b=document.createElement('button');b.textContent='خطوة '+(i+1);b.className=i===activeStep?'active':'';b.onclick=()=>{stop();remember();activeStep=i;playhead=i;scene=clone(s.scene);$('note').value=s.note||'';$('courtType').value=scene.court;render();status('عرض الخطوة '+(i+1));};box.appendChild(b)});$('stepInfo').textContent=steps.length?`الخطوات المسجلة: ${steps.length}`:'لسه مفيش خطوات مسجلة';$('progress').max=Math.max(1,steps.length-1);$('progress').value=playhead;$('clock').textContent=steps.length?`Step ${Math.min(steps.length,Math.floor(playhead)+1)} / ${steps.length}`:'No steps';}
+function point(e){let r=$('court').getBoundingClientRect();return{x:Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100)),y:Math.max(2,Math.min(98,(e.clientY-r.top)/r.height*100))}}
+function mark(type,points){scene.marks.push({type,points:clone(points)});if(scene.marks.length>100)scene.marks.shift()}
+function selectTool(t){stop();tool=tool===t?'':t;source=null;render();status(tool?'اختار اللاعب الأول: '+names[tool]:'وضع الترتيب');}
+for(const [k,v] of Object.entries(names)){let b=document.createElement('button');b.dataset.tool=k;b.textContent=v;b.onclick=()=>selectTool(k);$('tools').appendChild(b)}
+function action(target,pt){let a=player(source),b=player(target);if(!a)return;if(['pass','hand'].includes(tool)){if(!b||b.type!=='p'||b.id===a.id){status('اختار زميل تاني');return}if(scene.owner!==a.id){status('اللاعب الأول مش معاه الكورة');return}remember();let end={x:b.x,y:b.y};if(tool==='hand'){let mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};mark('hand',[{x:b.x,y:b.y},mid]);b.x=mid.x;b.y=mid.y;}else mark('pass',[{x:a.x,y:a.y},end]);scene.owner=b.id;}
+else if(tool==='shoot'){if(scene.owner!==a.id){status('اللاعب مش معاه الكورة');return}remember();mark('shoot',[{x:a.x,y:a.y},{x:50,y:scene.court==='full'?5.5:11}]);scene.owner=null;}
+else{if(!pt)return;if(tool==='dribble'&&scene.owner!==a.id){status('حدد صاحب الكورة للدريبل');return}remember();let from={x:a.x,y:a.y},points=[from,pt];if(tool==='v'){let bend={x:Math.max(3,Math.min(97,from.x+(pt.x-from.x)*.25+7)),y:Math.max(3,Math.min(97,from.y+(pt.y-from.y)*.25-7))};points=[from,bend,pt];}mark(tool,points);a.x=pt.x;a.y=pt.y;}
+source=null;status('اتنفذت الحركة. سجّل الخطوة لو عايز تحفظها.');render();}
+$('court').addEventListener('pointerdown',e=>{if(playing)stop();let el=e.target.closest('.token'),p=el?player(el.dataset.id):null,pt=point(e);if(tool==='draw'&&source){remember();drag={draw:true,points:[{x:player(source).x,y:player(source).y}],id:source};$('court').setPointerCapture(e.pointerId);return}if(tool){if(!source){if(!p){status('اختار لاعب الأول');return}source=p.id;selected=p.id;if(tool==='shoot'){action(null,null);return}render();status('اختار الهدف أو الزميل');return}if(['pass','hand'].includes(tool)){if(p)action(p.id,pt);return}action(null,pt);return}if(p){selected=p.id;remember();drag={id:p.id,dx:p.x-pt.x,dy:p.y-pt.y};$('court').setPointerCapture(e.pointerId);render();status('اللاعب '+p.name+' محدد');}else{selected=null;render();}});
+$('court').addEventListener('pointermove',e=>{if(!drag)return;let pt=point(e),p=player(drag.id);if(!p)return;if(drag.draw){drag.points.push(pt);p.x=pt.x;p.y=pt.y;render();}else{p.x=Math.max(2,Math.min(98,pt.x+drag.dx));p.y=Math.max(2,Math.min(98,pt.y+drag.dy));render();}});
+function release(){if(!drag)return;if(drag.draw){mark('move',drag.points);source=null;status('المسار اتحفظ');render()}drag=null;}
+$('court').addEventListener('pointerup',release);$('court').addEventListener('pointercancel',release);
+function add(type){stop();remember();let p={id:id(),type,name:type==='p'?String(Math.max(0,...scene.players.filter(p=>p.type==='p').map(p=>Number(p.name)||0))+1):type==='d'?'X':'▲',x:35+Math.random()*30,y:45+Math.random()*30,position:'',color:type==='p'?'#ffc400':type==='d'?'#7235ac':'#ed6b18'};scene.players.push(p);selected=p.id;tool='';source=null;render();}
+$('addP').onclick=()=>add('p');$('addD').onclick=()=>add('d');$('addC').onclick=()=>add('c');
+$('give').onclick=()=>{let p=player(selected);if(!p||p.type!=='p')return status('حدد لاعب هجومي الأول');stop();remember();scene.owner=p.id;render();status('الكورة مع '+p.name)};
+$('remove').onclick=()=>{if(!player(selected))return;stop();remember();scene.players=scene.players.filter(p=>p.id!==selected);if(scene.owner===selected)scene.owner=null;selected=null;source=null;render()};
+$('edit').onclick=()=>{let p=player(selected);if(!p)return status('حدد لاعب الأول');$('tokenName').value=p.name;$('position').value=p.position||'';$('tokenColor').value=p.color||'#ffc400';$('editor').showModal()};$('cancel').onclick=()=>$('editor').close();$('editForm').onsubmit=e=>{e.preventDefault();let p=player(selected);if(p){remember();p.name=$('tokenName').value;p.position=$('position').value;p.color=$('tokenColor').value;render()}$('editor').close()};
+$('undo').onclick=()=>{stop();let h=history.pop();if(!h)return status('مفيش تعديل للتراجع');scene=h.scene;steps=h.steps;selected=null;source=null;tool='';activeStep=Math.max(0,steps.length-1);playhead=activeStep;$('courtType').value=scene.court;render();status('تم التراجع')};
+$('courtType').onchange=()=>{stop();remember();scene.court=$('courtType').value;render();status('اتغير شكل الملعب؛ راجع أماكن اللاعبين')};
+$('capture').onclick=()=>{stop();remember();steps.push({scene:snapshot(),note:$('note').value});activeStep=steps.length-1;playhead=activeStep;$('note').value='';render();status('اتسجلت الخطوة '+steps.length)};
+$('drop').onclick=()=>{if(!steps.length)return;stop();remember();steps.pop();activeStep=Math.max(0,steps.length-1);playhead=activeStep;render();status('اتحذفت آخر خطوة')};
+$('new').onclick=()=>{if(!confirm('تبدأ خطة جديدة؟ احفظ الحالية الأول لو محتاجها.'))return;stop();initial();status('خطة جديدة')};
+function showStep(i){if(!steps.length)return;stop();activeStep=Math.max(0,Math.min(steps.length-1,i));playhead=activeStep;scene=clone(steps[activeStep].scene);selected=null;source=null;tool='';$('courtType').value=scene.court;$('note').value=steps[activeStep].note||'';render();status(steps[activeStep].note||'خطوة '+(activeStep+1));}
+$('start').onclick=()=>showStep(0);$('prev').onclick=()=>showStep(activeStep-1);$('next').onclick=()=>showStep(activeStep+1);
+function interpolate(a,b,t){let s=clone(a),k=t*t*(3-2*t);for(let p of s.players){let q=b.players.find(x=>x.id===p.id);if(q){p.x+=(q.x-p.x)*k;p.y+=(q.y-p.y)*k}}s.owner=t<.55?a.owner:b.owner;s.marks=t<.5?a.marks:b.marks;return s;}
+function animate(from){if(steps.length<2)return status('سجّل خطوتين على الأقل');stop();let token=++runId;playing=true;$('play').textContent='↻ إعادة';let start=from>=steps.length-1?0:from,prev=performance.now(),speed=+$('speed').value;playhead=start;function frame(now){if(!playing||token!==runId)return;let dt=Math.min(100,now-prev);prev=now;playhead+=dt*speed/1200;let last=steps.length-1;if(playhead>=last){showStep(last);status('خلصت الخطة');return}let i=Math.floor(playhead),t=playhead-i;activeStep=i;scene=interpolate(steps[i].scene,steps[i+1].scene,t);$('courtType').value=scene.court;render();status(steps[i+1].note||'تشغيل الخطوة '+(i+2));raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame)}
+$('play').onclick=()=>animate(playhead);$('pause').onclick=()=>{if(playing){stop();status('متوقف مؤقتًا')}else animate(playhead)};$('progress').oninput=e=>showStep(Math.round(+e.target.value));
+function db(){try{return JSON.parse(localStorage.getItem('makProV2')||'{}')}catch(e){return {}}}
+function list(){let s=$('library');s.innerHTML='<option value="">خططي المحفوظة</option>';for(let k of Object.keys(db())){let o=document.createElement('option');o.value=k;o.textContent=k;s.appendChild(o)}}
+function pack(){return{version:2,name:$('name').value.trim()||'خطة',steps:clone(steps),scene:snapshot()}}
+$('save').onclick=()=>{if(!steps.length)return status('سجّل خطوة الأول');let name=$('name').value.trim();if(!name)return status('اكتب اسم الخطة');let d=db();if(Object.hasOwn(d,name)&&!confirm('تستبدل الخطة المحفوظة؟'))return;try{Object.defineProperty(d,name,{value:pack(),enumerable:true,configurable:true,writable:true});localStorage.setItem('makProV2',JSON.stringify(d));list();$('library').value=name;status('الخطة اتحفظت')}catch(e){status('الحفظ المحلي غير متاح؛ صدّر JSON')}};
+function valid(d){return d&&d.version===2&&Array.isArray(d.steps)&&d.steps.length>0&&d.steps.length<=500&&d.steps.every(s=>s.scene&&Array.isArray(s.scene.players)&&Array.isArray(s.scene.marks)&&s.scene.players.length<=100&&s.scene.players.every(p=>typeof p.id==='string'&&typeof p.name==='string'&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&['p','d','c'].includes(p.type))&&s.scene.marks.every(m=>Array.isArray(m.points)&&m.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))));}
+function openPlan(d){if(!valid(d))return status('ملف خطة غير صالح');stop();remember();steps=clone(d.steps);scene=clone(steps[0].scene);serial=Math.max(serial,...steps.flatMap(s=>s.scene.players.map(p=>Number(p.id.replace(/^p/,''))||0)));selected=null;source=null;tool='';activeStep=0;playhead=0;$('name').value=d.name||'خطة';$('courtType').value=scene.court;$('n
